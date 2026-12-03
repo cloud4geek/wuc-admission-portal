@@ -19,22 +19,25 @@ const storage = multer.diskStorage({
   },
 });
 
-const DOC_MIME = /^(image\/(jpeg|jpg|png)|application\/pdf)$/;
-const DOC_EXT  = /\.(jpg|jpeg|png|pdf)$/i;
+const DOC_MIME = /^application\/pdf$/;
+const DOC_EXT  = /\.pdf$/i;
+const PHOTO_MIME = /^image\/(jpeg|jpg|png|webp)$/;
 
 const upload = multer({
   storage,
-  limits: { fileSize: 10 * 1024 * 1024 },
+  limits: { fileSize: 5 * 1024 * 1024 }, // 5 MB max for all files
   fileFilter: (req, file, cb) => {
     if (file.fieldname === 'photo') {
-      // Accept any image format for passport photos
-      if (!file.mimetype.startsWith('image/')) {
-        return cb(new Error('Passport photo must be an image file.'));
+      // Passport photo: image only (JPEG/PNG/WebP)
+      if (!PHOTO_MIME.test(file.mimetype)) {
+        return cb(new Error('Passport photo must be a JPEG, PNG, or WebP image.'));
       }
       return cb(null, true);
     }
+    // All other documents: PDF only
     const valid = DOC_MIME.test(file.mimetype) && DOC_EXT.test(file.originalname);
-    valid ? cb(null, true) : cb(new Error('Documents must be JPEG, PNG, or PDF.'));
+    if (!valid) return cb(new Error(`"${file.originalname}" is not a PDF. All documents (certificates, transcripts, ID, birth certificate) must be uploaded as PDF files.`));
+    cb(null, true);
   },
 });
 

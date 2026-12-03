@@ -478,7 +478,10 @@ const ApplicationFormTopUp: React.FC = () => {
                   </div>
                 </div>
                 <p style={{ fontSize: '0.65rem', color: 'var(--text-muted)', marginTop: '0.3rem', textAlign: 'center' as const, width: '112px', lineHeight: 1.3 }}>
-                  JPG/JPEG/PNG<br />Any size
+                  JPG / PNG only
+                </p>
+                <p style={{ fontSize: '0.6rem', color: '#d97706', lineHeight: 1.35, textAlign: 'center', marginTop: '0.2rem', fontWeight: 600, width: '112px' }}>
+                  ⚠ Upload a correct sized passport photo else your application can be rejected
                 </p>
                 {photoError && (
                   <p style={{ fontSize: '0.6rem', color: 'var(--danger)', lineHeight: 1.3, marginTop: '0.25rem', textAlign: 'center' as const, width: '112px' }}>
@@ -975,16 +978,20 @@ const ApplicationFormTopUp: React.FC = () => {
           {draft.step === 7 && (
             <form onSubmit={handleSubmit}>
               <h3 className="section-title">Documents to Attach</h3>
-              <p className="section-subtitle">Upload certified copies of all required documents. PDF, JPG, PNG accepted. Max 5MB each.</p>
+              <p className="section-subtitle">Upload certified copies of all required documents. <strong>PDF format only</strong>. Max 5MB each.</p>
 
               <div className="alert alert-info" style={{ marginBottom: '1.5rem' }}>
                 <div>
                   <strong>Required documents for Top-Up applicants:</strong>
                   <ul style={{ marginTop: '0.5rem', paddingLeft: '1.25rem', lineHeight: 1.8, fontSize: '0.875rem' }}>
-                    <li>Certified true copies of certificates / results slips and birth certificate</li>
-                    <li>Transcripts for those with tertiary certifications (HND, Diploma, etc.)</li>
+                    <li>Certified true copies of certificates / results slips</li>
+                    <li>Transcripts (HND, Diploma, or equivalent)</li>
+                    <li>Birth certificate or Ghana Card / National ID</li>
                     <li>Any other relevant academic records</li>
-                          </ul>
+                  </ul>
+                  <p style={{ marginTop: '0.5rem', fontSize: '0.8rem', color: 'var(--info)', fontWeight: 600 }}>
+                    📄 All documents must be in <strong>PDF format</strong>. Image files (JPG, PNG) are not accepted for documents.
+                  </p>
                 </div>
               </div>
 
@@ -1016,18 +1023,19 @@ const ApplicationFormTopUp: React.FC = () => {
                 )}
               </div>
               <div className="form-group">
-                <label>Certificates / Results Slips * (PDF or image, max 5MB)</label>
-                <input type="file" name="certificates" onChange={handleFileChange} accept=".pdf,image/*" required />
-                <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>Certified copies — HND, Diploma, WASSCE, etc.</span>
+                <label>Certificates / Results Slips * <span style={{ color: 'var(--danger)', fontWeight: 700 }}>(PDF only)</span></label>
+                <input type="file" name="certificates" onChange={handleFileChange} accept=".pdf" required />
+                <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>Certified copies — HND, Diploma, WASSCE, etc. in PDF format</span>
               </div>
               <div className="form-group">
-                <label>Transcripts * (PDF, max 5MB)</label>
-                <input type="file" name="transcripts" onChange={handleFileChange} accept=".pdf,image/*" required />
-                <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>Official transcripts from your tertiary institution</span>
+                <label>Transcripts * <span style={{ color: 'var(--danger)', fontWeight: 700 }}>(PDF only)</span></label>
+                <input type="file" name="transcripts" onChange={handleFileChange} accept=".pdf" required />
+                <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>Official transcripts from your tertiary institution in PDF format</span>
               </div>
               <div className="form-group">
-                <label>Birth Certificate or National ID * (PDF or image, max 5MB)</label>
-                <input type="file" name="birthCert" onChange={handleFileChange} accept=".pdf,image/*" required />
+                <label>Birth Certificate or Ghana Card / National ID * <span style={{ color: 'var(--danger)', fontWeight: 700 }}>(PDF only)</span></label>
+                <input type="file" name="birthCert" onChange={handleFileChange} accept=".pdf" required />
+                <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>Scan or photograph converted to PDF</span>
               </div>
 
               <hr className="divider" />

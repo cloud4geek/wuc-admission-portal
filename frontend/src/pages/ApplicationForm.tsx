@@ -398,7 +398,10 @@ const ApplicationForm: React.FC = () => {
       </div>
       <div style={{ width: '112px', marginTop: '0.3rem' }}>
         <p style={{ fontSize: '0.6rem', color: 'var(--text-muted)', lineHeight: 1.4, textAlign: 'center' }}>
-          JPG/JPEG/PNG<br />Any size
+          JPG / PNG only
+        </p>
+        <p style={{ fontSize: '0.6rem', color: '#d97706', lineHeight: 1.35, textAlign: 'center', marginTop: '0.2rem', fontWeight: 600 }}>
+          ⚠ Upload a correct sized passport photo else your application can be rejected
         </p>
         {photoError && (
           <p style={{ fontSize: '0.6rem', color: 'var(--danger)', lineHeight: 1.3, marginTop: '0.25rem', textAlign: 'center' }}>
@@ -962,16 +965,19 @@ const ApplicationForm: React.FC = () => {
           {draft.step === 6 && (
             <form onSubmit={handleSubmit}>
               <h3 className="section-title">Documents to Attach</h3>
-              <p className="section-subtitle">Upload certified copies of all required documents. PDF, JPG, PNG accepted. Max 5MB each.</p>
+              <p className="section-subtitle">Upload certified copies of all required documents. <strong>PDF format only</strong>. Max 5MB each.</p>
 
               <div className="alert alert-info" style={{ marginBottom: '1.5rem' }}>
                 <div>
                   <strong>Required documents:</strong>
                   <ul style={{ marginTop: '0.5rem', paddingLeft: '1.25rem', lineHeight: 1.8, fontSize: '0.875rem' }}>
                     <li>Certified true copies of certificates / results slips</li>
-                    <li>Birth certificate and any other academic records</li>
-                    <li>Two (2) recent passport-sized photographs (one affixed to form)</li>
+                    <li>Birth certificate or Ghana Card / National ID</li>
+                    <li>Any other relevant academic records</li>
                   </ul>
+                  <p style={{ marginTop: '0.5rem', fontSize: '0.8rem', color: 'var(--info)', fontWeight: 600 }}>
+                    📄 All documents must be in <strong>PDF format</strong>. Image files (JPG, PNG) are not accepted for documents.
+                  </p>
                 </div>
               </div>
 
@@ -1005,13 +1011,14 @@ const ApplicationForm: React.FC = () => {
               </div>
 
               <div className="form-group">
-                <label>Certificates / Results Slips * (PDF, max 5MB)</label>
-                <input type="file" name="certificates" onChange={handleFileChange} accept=".pdf,image/*" required />
-                <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>WASSCE, SSCE or equivalent — certified copies</span>
+                <label>Certificates / Results Slips * <span style={{ color: 'var(--danger)', fontWeight: 700 }}>(PDF only)</span></label>
+                <input type="file" name="certificates" onChange={handleFileChange} accept=".pdf" required />
+                <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>WASSCE, SSCE or equivalent — certified copies in PDF format</span>
               </div>
               <div className="form-group">
-                <label>Birth Certificate or National ID * (PDF, max 5MB)</label>
-                <input type="file" name="birthCert" onChange={handleFileChange} accept=".pdf,image/*" required />
+                <label>Birth Certificate or Ghana Card / National ID * <span style={{ color: 'var(--danger)', fontWeight: 700 }}>(PDF only)</span></label>
+                <input type="file" name="birthCert" onChange={handleFileChange} accept=".pdf" required />
+                <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>Scan or photograph converted to PDF</span>
               </div>
 
               <hr className="divider" />
