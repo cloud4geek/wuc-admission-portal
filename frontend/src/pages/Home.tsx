@@ -1,7 +1,16 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import { Link } from 'react-router-dom';
 
+// Graduation flyer is only shown until Dec 9 2026 — auto-removed after that date
+const GRADUATION_EXPIRY = new Date('2026-12-10T00:00:00');
+const showGraduation = new Date() < GRADUATION_EXPIRY;
+
 const sliderImages = [
+  ...(showGraduation ? [{
+    url: '/graduation-2026.jpg',
+    alt: '7th Graduation & Matriculation — Sat 5 December 2026',
+    isFlyer: true,          // flag: show no text overlay, transparent background
+  }] : []),
   { url: 'http://wuc.edu.gh/wp-content/uploads/2025/12/WUC_People-2.jpg', alt: 'WUC Graduation Celebration' },
   { url: 'http://wuc.edu.gh/wp-content/uploads/2025/07/3-1-scaled.jpg', alt: 'WUC Graduates' },
   { url: 'http://wuc.edu.gh/wp-content/uploads/2025/07/30-scaled.jpg', alt: 'WUC Convocation' },
@@ -18,62 +27,71 @@ const HeroSlider: React.FC = () => {
     return () => clearInterval(timer);
   }, [next]);
 
+  const activeSlide = sliderImages[current] as any;
+
   return (
-    <div style={{ position: 'relative', width: '100%', height: '420px', overflow: 'hidden' }}>
+    <div style={{ position: 'relative', width: '100%', height: '480px', overflow: 'hidden', background: '#0a1628' }}>
       {/* Images */}
-      {sliderImages.map((img, i) => (
+      {sliderImages.map((img: any, i) => (
         <div key={i} style={{
           position: 'absolute', inset: 0,
           opacity: i === current ? 1 : 0,
           transition: 'opacity 1s ease-in-out',
+          display: 'flex', alignItems: 'center', justifyContent: 'center',
+          background: img.isFlyer ? '#f0f4ff' : 'transparent',
         }}>
           <img src={img.url} alt={img.alt} style={{
-            width: '100%', height: '100%', objectFit: 'cover',
+            width: '100%',
+            height: '100%',
+            objectFit: img.isFlyer ? 'contain' : 'cover',
+            objectPosition: 'center',
           }} />
         </div>
       ))}
 
-      {/* Overlay */}
-      <div style={{
-        position: 'absolute', inset: 0,
-        background: 'linear-gradient(135deg, rgba(0,51,102,0.75) 0%, rgba(0,51,102,0.55) 50%, rgba(0,51,102,0.7) 100%)',
-        display: 'flex', alignItems: 'center', justifyContent: 'center',
-        textAlign: 'center', color: 'white', padding: '2rem',
-      }}>
-        <div style={{ maxWidth: '680px' }}>
-          <div style={{
-            display: 'inline-block',
-            background: 'rgba(201,168,76,0.2)',
-            border: '1px solid rgba(201,168,76,0.4)',
-            borderRadius: '999px',
-            padding: '0.3rem 1rem',
-            fontSize: '0.75rem',
-            fontWeight: 700,
-            letterSpacing: '0.08em',
-            textTransform: 'uppercase',
-            color: 'var(--accent)',
-            marginBottom: '1.25rem',
-          }}>
-            2025/2026 Academic Year
-          </div>
-          <h2 style={{ fontSize: '2.25rem', fontWeight: 800, letterSpacing: '-0.03em', lineHeight: 1.2, marginBottom: '1rem' }}>
-            Begin Your Journey at WUC
-          </h2>
-          <p style={{ fontSize: '1.05rem', color: 'rgba(255,255,255,0.85)', lineHeight: 1.7, marginBottom: '2rem' }}>
-            Apply for admission to Withrow University College — fully accredited by GTEC and NMC.
-          </p>
-          <div style={{ display: 'flex', gap: '1rem', justifyContent: 'center', flexWrap: 'wrap' }}>
-            <Link to="/purchase-voucher">
-              <button className="btn btn-accent btn-lg">Get Application Voucher</button>
-            </Link>
-            <Link to="/application-status">
-              <button className="btn btn-ghost btn-lg" style={{ color: 'white', borderColor: 'rgba(255,255,255,0.35)' }}>
-                Track Application
-              </button>
-            </Link>
+      {/* Overlay — only shown for non-flyer slides */}
+      {!activeSlide.isFlyer && (
+        <div style={{
+          position: 'absolute', inset: 0,
+          background: 'linear-gradient(135deg, rgba(0,51,102,0.75) 0%, rgba(0,51,102,0.55) 50%, rgba(0,51,102,0.7) 100%)',
+          display: 'flex', alignItems: 'center', justifyContent: 'center',
+          textAlign: 'center', color: 'white', padding: '2rem',
+        }}>
+          <div style={{ maxWidth: '680px' }}>
+            <div style={{
+              display: 'inline-block',
+              background: 'rgba(201,168,76,0.2)',
+              border: '1px solid rgba(201,168,76,0.4)',
+              borderRadius: '999px',
+              padding: '0.3rem 1rem',
+              fontSize: '0.75rem',
+              fontWeight: 700,
+              letterSpacing: '0.08em',
+              textTransform: 'uppercase',
+              color: 'var(--accent)',
+              marginBottom: '1.25rem',
+            }}>
+              2025/2026 Academic Year
+            </div>
+            <h2 style={{ fontSize: '2.25rem', fontWeight: 800, letterSpacing: '-0.03em', lineHeight: 1.2, marginBottom: '1rem' }}>
+              Begin Your Journey at WUC
+            </h2>
+            <p style={{ fontSize: '1.05rem', color: 'rgba(255,255,255,0.85)', lineHeight: 1.7, marginBottom: '2rem' }}>
+              Apply for admission to Withrow University College — fully accredited by GTEC and NMC.
+            </p>
+            <div style={{ display: 'flex', gap: '1rem', justifyContent: 'center', flexWrap: 'wrap' }}>
+              <Link to="/purchase-voucher">
+                <button className="btn btn-accent btn-lg">Get Application Voucher</button>
+              </Link>
+              <Link to="/application-status">
+                <button className="btn btn-ghost btn-lg" style={{ color: 'white', borderColor: 'rgba(255,255,255,0.35)' }}>
+                  Track Application
+                </button>
+              </Link>
+            </div>
           </div>
         </div>
-      </div>
+      )}
 
       {/* Dots */}
       <div style={{
