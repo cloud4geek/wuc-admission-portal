@@ -198,10 +198,12 @@ function buildLetterLines(app, choices, fees, registrar) {
     );
     return academic ? academic.programme_label : sorted[0].programme_label;
   })();
-  const enrollment = (app.enrollment_option || 'Regular').toUpperCase();
+  const isTopUpApp = (app.application_type || 'regular').toLowerCase() === 'topup';
+  const enrollment = isTopUpApp ? 'TOP-UP' : (app.enrollment_option || 'Regular').toUpperCase();
   const now = new Date();
   const academicYear = fees?.academic_year || `${now.getFullYear()}/${now.getFullYear() + 1}`;
-  const dur = fees?.duration_years || 4;
+  // Top-Up programmes are always 2 years. Guard against mis-configured fees records.
+  const dur = isTopUpApp ? 2 : (fees?.duration_years || 4);
   const startDate = fees?.programme_start_date || 'September 8';
   const startYear = parseInt(academicYear.split('/')[0]) || now.getFullYear();
   const dateStr = now.toLocaleDateString('en-US', { month: 'long', day: 'numeric' }) + ', ' + now.getFullYear();

@@ -602,6 +602,13 @@ async function autoMigrate() {
       await client.query(`CREATE INDEX IF NOT EXISTS ${name} ON ${def}`).catch(() => {});
     }
 
+    // ── Data fixes ────────────────────────────────────────────────────────
+    // Ensure all Top-Up fee records have duration_years = 2 (not the regular default of 4)
+    await client.query(
+      `UPDATE programme_fees SET duration_years = 2
+       WHERE application_type = 'topup' AND duration_years != 2`
+    ).catch(() => {});
+
     console.log('✅ Auto-migration complete — all tables ready.\n');
   } catch (err) {
     console.error('❌ Auto-migration error:', err.message);
